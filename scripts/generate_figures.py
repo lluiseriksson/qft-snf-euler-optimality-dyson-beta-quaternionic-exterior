@@ -234,7 +234,7 @@ def make_fig3() -> None:
     yc = 60.75 + 1.5 * (9 / 8) - (6 / math.sqrt(14)) * (rc ** 3) + (2 / 9) * (81 / 64)
     ax1.scatter([rc], [60.75], s=58, color="#1E8449", zorder=6)
     ax1.scatter([math.sqrt(2.7)], [68.04], s=62, marker="D", color="#8E44AD",
-                edgecolors="white", lw=0.7, zorder=6, label=r"$M_{\Omega^\perp}$ ($68.04$, rank-$5$ min)")
+                edgecolors="white", lw=0.7, zorder=6, label=r"$M_{\Omega^\perp}$ ($68.04$, rank-$5$ boundary)")
     ax1.scatter([math.sqrt(13.5)], [81.0], s=58, marker="s", color="#D68910",
                 edgecolors="white", lw=0.7, zorder=6, label=r"$M_{\mathrm{off}}$ ($81.0$, $\lambda_{\min}=-1.5$)")
 
