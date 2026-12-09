@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Quat}{\mathbb{H}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1, #2 \rangle}
+\newcommand{\ketbra}[2]{\lvert #1 \rangle\langle #2 \rvert}
+
+\title{\textbf{Smith Normal Form Arithmetic of Exterior Quantum Fourier Transforms, Asymptotic $\frac{1}{2e}$ Unitary Optimality, Universal Dyson $\beta$-Trichotomy, and Quaternionic Non-Hadamard Ceilings}}
+
+\author{Lluis Eriksson\\[4pt]
+\small\textit{Independent Researcher}\\[-1pt]
+\footnotesize\url{https://github.com/lluiseriksson/qft-snf-euler-optimality-dyson-beta-quaternionic-exterior}}
+
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the all-order arithmetic, asymptotic unitary optimality, and division-algebra structure of fourth-moment exterior-power norms $\|\Lambda^k(U)\|_4^4 = \sum_{|I|=|J|=k}|\det(U_{I,J})|^4$ and Grassmannian inverse participation ratios $\|u_1 \wedge \dots \wedge u_k\|_4^4$ across the real, complex, and quaternionic classical groups. First, for the $m\times m$ Quantum Fourier Transform $F_m/\sqrt{m}$, character orthogonality over $(\Z/m\Z)^k$ yields an exact Smith Normal Form (SNF) theorem valid for every $k, m \ge 1$: $\|\Lambda^k(F_m/\sqrt{m})\|_4^4$ equals a signed sum over $S_k^4$ of products $\prod_{j=1}^k \gcd(m, d_j(W))$, where $d_j(W)$ are the invariant factors of $W = P_{\sigma_1}+P_{\sigma_2}-P_{\sigma_3}-P_{\sigma_4}$. Evaluating all $6^4=1{,}296$ quadruples of $S_3^4$ produces the exact decoupled prime-$2$/prime-$3$ formula $\|\Lambda^3(F_m/\sqrt{m})\|_4^4 = \frac{11}{6} - \frac{7}{2m} + \frac{5}{3m^2} + \mathbf{1}_{2\mid m}(\frac{1}{2m}-\frac{3}{m^2}) + \mathbf{1}_{3\mid m}\frac{4}{3m^2}$ for all $m \ge 3$, establishing a first strict parity drop at $m = 12 \to 13$ ($\frac{19}{12} \to \frac{266}{169}$), a unique prime-$3$ resurgence at $m = 14 \to 15$ ($+\frac{4}{3675}$), and permanent parity drops $\|\Lambda^3(F_{2t+1}/\sqrt{2t+1})\|_4^4 < \|\Lambda^3(F_{2t}/\sqrt{2t})\|_4^4$ for every even $m = 2t \ge 16$. Second, counting $2$-regular bipartite cycle decompositions of $P_{\sigma_1}+P_{\sigma_2} = P_{\sigma_3}+P_{\sigma_4}$ (all carrying identical sign) proves the exact Euler generating function $L_k^{\mathrm{QFT}} \coloneqq \lim_{m\to\infty}\|\Lambda^k(F_m/\sqrt{m})\|_4^4 = [x^k]\frac{e^{-x}}{(1-x)^2} = \sum_{j=0}^k \frac{(-1)^j(k-j+1)}{j!} = \frac{k+2}{e} + O(1/(k+1)!)$. Remarkably, comparing $L_k^{\mathrm{QFT}}$ against the universal unitary design floor $C_k^{\C}/k! = \frac{k+1}{(1+1/k)^k} = \frac{k+3/2}{e} + O(k^{-1})$ establishes that the QFT is \emph{asymptotically optimal across the entire unitary group $\U(m)$} as $k\to\infty$, with exact universal additive excess $\frac{1}{2e} \approx 0.183940$ and ratio $1 + \frac{1}{2k} + O(k^{-2}) \to 1$. Third, we unify all three real associative division algebras $\F_\beta \in \{\R, \C, \Quat\}$ ($\beta \in \{1,2,4\}$) via quaternionic symplectic $\SL(k,\Quat)$ John--Barthe whitening, a one-line all-$\beta$ monotonicity law $(1 + \frac{2/\beta}{k(k+1+2/\beta)})^k > 1$, universal stability $c_2^{(\beta)}(k)/E_k^{(\beta)} = \frac{\beta k+2}{2k^2(\beta(k-1)+2)}$, and the Dyson $\beta$-trichotomy $C_k^{(\beta)}/k! \sim \frac{k^{2/\beta}}{\Gamma(1+2/\beta)e^{2/\beta}}$ ($\Theta(k^2)$ real, $\Theta(k)$ complex, $\Theta(\sqrt{k})$ quaternionic). For $\Quat$, this yields exact $S^4 = \Quat P^1$ saturation by the regular $5$-simplex ($m=6$, $\frac{1}{15}$) and cross-polytope ($m=10$, $\frac{3}{125}$), a universal Naimark parity obstruction at $m = \beta + 3$ ($m=7$ on $S^4$), and unconditional non-quaternionic-Hadamard separation on $\Lambda^2_{\Quat}(\Sp(7)) \subset \Sp(21)$ ($\frac{36}{35} > 1$). Fourth, for symmetric two-qutrit states $M \in \Herm^+(\Sym^2(\C^3))$ with $\Tr_2(M)=3I_3$, we prove $M^{T_2} \succeq -3I_9$ globally and extend the Bell-deflation bound $\Phi_{\C}(M) \ge \frac{243}{4}$ strictly outside the PPT cone to all entangled states with $M^{T_2} \succeq -\frac{1}{8}I_9$ via the rational closure $\frac{343}{112} > \frac{324}{112}$. All algebraic certificates are verified by an AST-pure zero-float Python suite (16/16 checks), 36 standalone zero-import constructive Lean 4.36.0 theorems (0 \texttt{sorryAx}, 0 \texttt{Classical.choice}), and adversarial \texttt{pytest}.
+\end{abstract}
+
+\section{Introduction}
+
+Understanding how uniformly a $k$-fermion Slater determinant state $\ket{\Psi_U} = u_1 \wedge \dots \wedge u_k$ ($U \in \Gr(k,\F_\beta^m)$) or an exterior-power interferometric transformation $\Lambda^k(U)$ can spread across the computational basis is governed by the fourth-moment inverse participation ratio (IPR)
+\begin{equation}\label{eq:def-l4}
+\|u_1 \wedge \dots \wedge u_k\|_4^4 \;=\; \sum_{|I|=k} |\det(U_I)|^4,
+\qquad
+\|\Lambda^k(U)\|_4^4 \;=\; \sum_{|I|=|J|=k} |\det(U_{I,J})|^4.
+\end{equation}
+Any $N\times N$ unitary matrix $V$ over $\F_\beta \in \{\R,\C,\Quat\}$ satisfies $\|V\|_4^4 \ge 1$, with equality iff $H = \sqrt{N}\,V$ is a \emph{Hadamard matrix} over $\F_\beta$ ($|H_{ab}|=1$, $H^\dagger H = N I_N$; we call $V = H/\sqrt{N}$ a \emph{unitary Hadamard matrix}).
+
+Recent companion studies~\cite{Eriksson2026Real,Eriksson2026Complex} established universal John--Barthe whitening reductions, unconditional $k=3$ global extremality over $\R$ (via $\mathrm{SO}(3)$ Schur--Welch closure, giving $C_k^{\R}/k! \sim k^2/(2e^2)$) and over $\C$ (via five-line positive partial transpose (PPT) Bell-state deflation, giving $C_k^{\C}/k! \sim k/e$ and the sharp $3$-fermion Slater $2$-R\'enyi entropy ceiling $\log_2(8m^3/81)$), together with an exact exterior-square parity law for the Quantum Fourier Transform $(F_m)_{jk} = e^{2\pi i jk/m}$:
+\[
+\bigl\|\Lambda^2(F_m/\sqrt{m})\bigr\|_4^4 \;=\; \begin{cases}
+\frac{3}{2}(1 - 1/m), & m \text{ odd},\\
+\frac{3}{2} - 1/m, & m \text{ even}.
+\end{cases}
+\]
+That work left open three sharp structural questions: (1) What is the exact closed-form arithmetic law for $\|\Lambda^k(F_m/\sqrt{m})\|_4^4$ at $k = 3$ and for arbitrary $k \ge 1$, and how does the QFT compare to the universal $\U(m)$ design floor as $k \to \infty$? (2) What governs the third associative division algebra $\Quat$ ($\beta = 4$, compact symplectic group $\Sp(m)$) and the unified Dyson $\beta$-law across $\R, \C, \Quat$? (3) Can an entangled non-PPT symmetric two-qutrit state $M \in \Herm^+(\Sym^2(\C^3))$ with $\Tr_2(M) = 3I_3$ violate the PPT Bell-deflation bound $\Phi_{\C}(M) \ge \frac{243}{4}$?
+
+This paper resolves these questions through four self-contained theorems:
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{All-$k$ Smith Normal Form QFT Theorem \& Exact $\Lambda^3(F_m/\sqrt{m})$ Law (Section~\ref{sec:snf}):} Character orthogonality over $(\Z/m\Z)^k$ expresses $\|\Lambda^k(F_m/\sqrt{m})\|_4^4$ for \emph{every} $k, m \ge 1$ as a finite signed sum of Smith Normal Form (SNF) kernel sizes over $S_k^4$ (Theorem~\ref{thm:snf-qft}). At $k=3$, the exact $7$-class SNF histogram of $S_3^4$ yields a closed-form prime-$2$/prime-$3$ decoupled formula for all $m \ge 3$, with a first parity drop at $m=12\to 13$, a unique prime-$3$ resurgence at $m=14\to 15$ ($+\frac{4}{3675}$), and permanent parity drops $\|\Lambda^3(F_{2t+1}/\sqrt{2t+1})\|_4^4 < \|\Lambda^3(F_{2t}/\sqrt{2t})\|_4^4$ for every even $m = 2t \ge 16$ (Corollary~\ref{cor:qft-lambda3}).
+\item \textbf{Euler Generating Function \& Asymptotic $\frac{1}{2e}$ Unitary Optimality of the QFT (Section~\ref{sec:euler}):} Counting $2$-regular bipartite cycle decompositions of $P_{\sigma_1}+P_{\sigma_2} = P_{\sigma_3}+P_{\sigma_4}$ shows that every solution carries sign $+1$ and yields $L_k^{\mathrm{QFT}} = [x^k]\frac{e^{-x}}{(1-x)^2} = \frac{k+2}{e} + O(1/(k+1)!)$ (Theorem~\ref{thm:euler-lqft}). Comparing with the universal $\U(m)$ floor $C_k^{\C}/k! = \frac{k+3/2}{e} + O(k^{-1})$ proves the surprising universal constant gap $\lim_{k\to\infty}(L_k^{\mathrm{QFT}} - C_k^{\C}/k!) = \frac{1}{2e}$ and asymptotic optimality $L_k^{\mathrm{QFT}}/(C_k^{\C}/k!) \to 1$ (Corollary~\ref{cor:qft-opt}).
+\item \textbf{Universal Dyson $\beta$-Trichotomy \& Quaternionic $\Gr(k,\Quat^m)$ Ceilings (Section~\ref{sec:dyson}):} Extending John--Barthe whitening via the complex symplectic embedding $\chi: \Quat^{m\times k} \hookrightarrow \C^{2m\times 2k}$ (where the Dieudonn\'e determinant satisfies $|\det_{\Quat}(X)|^2 = \det_{\C}(\chi(X))$) unifies $\beta \in \{1,2,4\}$ with a one-line monotonicity ratio, universal stability $\frac{\beta k+2}{2k^2(\beta(k-1)+2)}$, and asymptotic scaling $C_k^{(\beta)}/k! \sim \frac{k^{2/\beta}}{\Gamma(1+2/\beta)e^{2/\beta}}$ ($\Theta(k^2)/\Theta(k)/\Theta(\sqrt{k})$) (Theorem~\ref{thm:dyson-beta}). At $k=2$ over $\Quat$, this yields exact $S^4 = \Quat P^1$ saturation at $m=6$ ($\frac{1}{15}$) and $m=10$ ($\frac{3}{125}$), a universal division-algebra Naimark parity obstruction at $m = \beta + 3$ ($m=7$ on $S^4$), and unconditional separation of $\Lambda^2_{\Quat}(\Sp(7)) \subset \Sp(21)$ from all $21\times 21$ unitary quaternionic Hadamard matrices via $\frac{36}{35} > 1$ (Corollary~\ref{cor:quat-k2}).
+\item \textbf{Non-PPT Spectral Stability (Section~\ref{sec:nonppt}):} On $\Herm^+(\Sym^2(\C^3))$ with $\Tr_2(M)=3I_3$, we prove the sharp global bound $M^{T_2} \succeq -3I_9$ (attained by $M_{\mathrm{Bell}} = 9\ketbra{\Omega}{\Omega}$), evaluate the exact rank-$5$ boundary state $M_{\Omega^\perp}$ ($\Phi_{\C} = \frac{1701}{25} = 68.04$), and prove unconditionally---combining the $\R^8$ spherical cubic minimum with a shifted positivity bound via $\frac{343}{112} > \frac{324}{112}$---that $\Phi_{\C}(M) \ge \frac{243}{4}$ extends strictly outside the PPT cone to all entangled states with $M^{T_2} \succeq -\frac{1}{8}I_9$ (Theorem~\ref{thm:nonppt}).
+\end{enumerate}
+
+\section{Smith Normal Form Arithmetic of Exterior Quantum Fourier Transforms}\label{sec:snf}
+
+Let $F_m \in \C^{m\times m}$ denote the unnormalized DFT matrix $(F_m)_{rc} = \zeta_m^{rc}$ where $\zeta_m = e^{2\pi i/m}$ and indices $r, c$ run over $\Z/m\Z$. For each permutation $\sigma \in S_k$, let $P_\sigma \in \{0,1\}^{k\times k}$ be its permutation matrix $(P_\sigma)_{ab} = \delta_{b,\sigma(a)}$. For any integer matrix $W \in \Z^{k\times k}$, let $(d_1(W), \dots, d_k(W))$ denote the invariant factors of its Smith Normal Form (SNF), i.e., $U W V = \diag(d_1,\dots,d_k)$ for unimodular $U, V \in \mathrm{GL}(k,\Z)$ with $d_i \ge 0$ and $d_1 \mid d_2 \mid \dots \mid d_k$, adopting the convention $\gcd(m, 0) \coloneqq m$.
+
+\begin{theorem}[All-$k$ Smith Normal Form Theorem for $\Lambda^k(F_m/\sqrt{m})$]\label{thm:snf-qft}
+For every $k \ge 1$ and every $m \ge 1$,
+\begin{equation}\label{eq:snf-master}
+\bigl\|\Lambda^k(F_m/\sqrt{m})\bigr\|_4^4 \;=\; \frac{1}{(k!)^2\,m^k} \sum_{\sigma_1,\sigma_2,\sigma_3,\sigma_4 \in S_k} \operatorname{sgn}(\sigma_1\sigma_2\sigma_3\sigma_4) \prod_{j=1}^k \gcd\!\bigl(m,\, d_j(W(\sigma_1,\sigma_2,\sigma_3,\sigma_4))\bigr),
+\end{equation}
+where $W(\sigma_1,\sigma_2,\sigma_3,\sigma_4) \coloneqq P_{\sigma_1} + P_{\sigma_2} - P_{\sigma_3} - P_{\sigma_4} \in \Z^{k\times k}$. Because every row sum and column sum of $W$ vanishes, $\operatorname{rank}(W) \le k-1$ and $d_k(W) = 0$ identically, so the $j=k$ factor always equals $m$.
+\end{theorem}
+
+\begin{proof}
+Since $\det((F_m)_{r,c}) = 0$ whenever any two row indices $r_a = r_b$ or column indices $c_a = c_b$ coincide, summing over all ordered $k$-tuples $r, c \in (\Z/m\Z)^k$ overcounts each unordered $k$-subset pair $(I, J)$ by exactly $(k!)^2$:
+\begin{equation}\label{eq:qft-unrestricted}
+\bigl\|\Lambda^k(F_m/\sqrt{m})\bigr\|_4^4 \;=\; \frac{1}{(k!)^2\,m^{2k}} \sum_{r \in (\Z/m\Z)^k} \sum_{c \in (\Z/m\Z)^k} \bigl|\det\!\bigl(\zeta_m^{r_a c_b}\bigr)_{a,b=1}^k\bigr|^4.
+\end{equation}
+Expanding the fourth power of the Leibniz determinant $\det(\zeta_m^{r_a c_b}) = \sum_{\sigma\in S_k}\operatorname{sgn}(\sigma)\zeta_m^{\sum_{a=1}^k r_a c_{\sigma(a)}}$ gives
+\[
+\bigl|\det(\zeta_m^{r_a c_b})\bigr|^4 \;=\; \sum_{\sigma_1,\sigma_2,\sigma_3,\sigma_4 \in S_k} \operatorname{sgn}(\sigma_1\sigma_2\sigma_3\sigma_4)\,\zeta_m^{r^T W(\sigma_1,\sigma_2,\sigma_3,\sigma_4)\, c},
+\]
+where $W = P_{\sigma_1} + P_{\sigma_2} - P_{\sigma_3} - P_{\sigma_4}$. Summing over $c \in (\Z/m\Z)^k$ first by character orthogonality yields
+\[
+\sum_{c \in (\Z/m\Z)^k} \zeta_m^{(W^T r)^T c} \;=\; m^k\,\mathbf{1}\!\bigl[W^T r \equiv 0 \pmod{m}\bigr].
+\]
+Summing next over $r \in (\Z/m\Z)^k$ counts the kernel size $|\ker_{\Z/m\Z}(W^T)| = |\ker_{\Z/m\Z}(W)|$. Passing to the Smith Normal Form $U W V = \diag(d_1,\dots,d_k)$ (which preserves kernel cardinality over $\Z/m\Z$ since $U, V \in \mathrm{GL}(k,\Z)$ are automorphisms of $(\Z/m\Z)^k$), the congruence $d_j y_j \equiv 0 \pmod{m}$ has exactly $\gcd(m, d_j)$ solutions in $\Z/m\Z$ (and $m = \gcd(m,0)$ when $d_j = 0$). Hence $|\ker_{\Z/m\Z}(W)| = \prod_{j=1}^k \gcd(m, d_j(W))$, and substituting into~\eqref{eq:qft-unrestricted} gives~\eqref{eq:snf-master}. Finally, $W\mathbf{1} = 0$ and $\mathbf{1}^T W = 0$ imply $\operatorname{rank}(W) \le k-1$, so $d_k(W) = 0$.
+\end{proof}
+
+\begin{remark}[Instant Recovery of $k=2$]
+For $k=2$, the $2^4 = 16$ quadruples in $S_2^4$ partition into only three SNF classes: $(0,0)$ with signed sum $+6$, $(1,0)$ with signed sum $-8$, and $(2,0)$ with signed sum $+2$. Theorem~\ref{thm:snf-qft} immediately yields $\frac{6m^2 - 8m + 2m\gcd(m,2)}{4m^2} = \frac{3}{2} - \frac{2}{m} + \frac{\gcd(m,2)}{2m}$, recovering Corollary~5.2 of~\cite{Eriksson2026Complex} in two lines.
+\end{remark}
+
+\begin{corollary}[Exact Prime-$2$/Prime-$3$ Law for $\Lambda^3(F_m/\sqrt{m})$ and Parity-Inversion Regime]\label{cor:qft-lambda3}
+For every integer $m \ge 3$,
+\begin{equation}\label{eq:qft-lambda3}
+\bigl\|\Lambda^3(F_m/\sqrt{m})\bigr\|_4^4 \;=\; \frac{11}{6} \;-\; \frac{7}{2m} \;+\; \frac{5}{3m^2} \;+\; \mathbf{1}_{2\mid m}\!\left(\frac{1}{2m} - \frac{3}{m^2}\right) \;+\; \mathbf{1}_{3\mid m}\,\frac{4}{3m^2}.
+\end{equation}
+In particular:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item The asymptotic limit $\frac{11}{6}$ exceeds the universal $\U(m)$ design floor $\frac{27}{16}$ by the exact factor $\frac{88}{81} \approx 1.0864$.
+\item The exterior-cube QFT exhibits its exact first strict parity drop at $m = 12 \to 13$ ($\frac{19}{12} = 1.5833\dots \to \frac{266}{169} = 1.5740\dots$, difference $-\frac{19}{2028}$), followed by a unique prime-$3$ resurgence at $m = 14 \to 15$ ($\frac{79}{49} = 1.61224\dots \to \frac{121}{75} = 1.61333\dots$, difference $+\frac{4}{3675}$), and a permanent strict non-monotone parity drop
+\begin{equation}\label{eq:qft3-drop}
+\bigl\|\Lambda^3(F_{2t+1}/\sqrt{2t+1})\bigr\|_4^4 \;<\; \bigl\|\Lambda^3(F_{2t}/\sqrt{2t})\bigr\|_4^4
+\end{equation}
+for every even order $m = 2t \ge 16$ ($t \ge 8$), while all earlier transitions $m \le 11$ rise ($m=10\to 11$: $\frac{38}{25} < \frac{185}{121}$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Because $W \in \Z^{3\times 3}$ has entries in $\{-2,-1,0,1,2\}$ and $\operatorname{rank}(W) \le 2$, its invariant factors satisfy $d_3(W)=0$ and $d_1(W) d_2(W) \le 4$ (as every $2\times 2$ minor of $W$ has magnitude at most $4$). Exhaustive exact integer evaluation of all $6^4 = 1{,}296$ quadruples in $S_3^4$ partitions them into exactly seven SNF classes $(d_1,d_2,0)$ with signed sums $c_{(d_1,d_2,0)} = \sum \operatorname{sgn}(\sigma_1\sigma_2\sigma_3\sigma_4)$:
+\begin{gather*}
+(0,0,0)\!:+66,\quad (1,0,0)\!:-144,\quad (2,0,0)\!:+18,\quad (1,1,0)\!:+168,\\
+(1,2,0)\!:-144,\quad (2,2,0)\!:+12,\quad (1,3,0)\!:+24.
+\end{gather*}
+(Raw counts: $66+576+18+456+144+12+24 = 1{,}296$, and total signed sum $= 0$.) Writing $g_2 \coloneqq \gcd(m,2) = 1 + e_2$ ($e_2 = \mathbf{1}_{2\mid m} \in \{0,1\}$, so $g_2^2 = 1 + 3e_2$) and $g_3 \coloneqq \gcd(m,3) = 1 + 2e_3$ ($e_3 = \mathbf{1}_{3\mid m}$), Theorem~\ref{thm:snf-qft} gives
+\begin{align*}
+36 m^2\,\bigl\|\Lambda^3(F_m/\sqrt{m})\bigr\|_4^4
+&= 66 m^2 + (-144 + 18 g_2) m + \bigl(168 - 144 g_2 + 12 g_2^2 + 24 g_3\bigr) \\
+&= 66 m^2 + (-126 + 18 e_2) m + \bigl(60 - 108 e_2 + 48 e_3\bigr).
+\end{align*}
+Dividing by $36 m^2$ yields~\eqref{eq:qft-lambda3} identically for all $m \ge 1$. For~(ii), direct evaluation gives $\frac{19}{12} - \frac{266}{169} = \frac{19}{2028} > 0$ at $m=12\to 13$ and $\frac{79}{49} - \frac{121}{75} = -\frac{4}{3675} < 0$ at $m=14\to 15$ (where the prime-$3$ resonance $+\frac{4}{3\cdot 15^2}$ narrowly beats the prime-$2$ decay). For general $m = 2t$, dropping the nonnegative term $\mathbf{1}_{3\mid 2t}\frac{4}{3(2t)^2}$ on $2t$ and bounding $\mathbf{1}_{3\mid (2t+1)}\frac{4}{3(2t+1)^2} \le \frac{4}{3(2t+1)^2}$ (so the $m^{-2}$ coefficient on $2t+1$ is at most $\frac{5}{3}+\frac{4}{3} = 3$) gives the sharp worst-case difference (attained whenever $3\nmid 2t$ and $3\mid(2t+1)$):
+\begin{align*}
+\bigl\|\Lambda^3(F_{2t}/\sqrt{2t})\bigr\|_4^4 - \bigl\|\Lambda^3(F_{2t+1}/\sqrt{2t+1})\bigr\|_4^4
+&\ge \left(\frac{7}{2(2t+1)} - \frac{3}{2t}\right) - \left(\frac{3}{(2t+1)^2} + \frac{1}{3t^2}\right) \\
+&= \frac{3t(t-3)(2t+1) - 2(13t^2+4t+1)}{6 t^2 (2t+1)^2} \\
+&= \frac{6 t^3 - 41 t^2 - 17 t - 2}{6 t^2 (2t+1)^2}.
+\end{align*}
+At $t=7$ the numerator equals $-72$ (recovering $-\frac{4}{3675}$ at $14\to 15$). For every integer $t \ge 8$, $6t - 41 \ge 7$ and $t^2 \ge 8t$, so $6t^3 - 41t^2 - 17t - 2 \ge 7t^2 - 17t - 2 \ge 39t - 2 \ge 310 > 0$, proving~\eqref{eq:qft3-drop} for all $m = 2t \ge 16$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\caption{Exact QFT exterior-cube norms $\|\Lambda^3(F_m/\sqrt{m})\|_4^4$ from Corollary~\ref{cor:qft-lambda3} across $m = 3,\dots,15$, highlighting the first parity drop at $m = 12 \to 13$ and unique prime-$3$ resurgence at $m = 14 \to 15$.}
+\label{tab:qft3-values}
+\begin{tabular}{cccccc|cccccc}
+\toprule
+$m$ & $\gcd(m,6)$ & Exact & Decimal & $\U(m)$ floor & Ratio & $m$ & $\gcd(m,6)$ & Exact & Decimal & $\U(m)$ floor & Ratio \\
+\midrule
+$3$  & $3$ & $1$       & $1.0000$ & $0.3750$ & $2.6667$ & $10$ & $2$ & $38/25$   & $1.5200$ & $1.2150$ & $1.2510$ \\
+$4$  & $2$ & $1$       & $1.0000$ & $0.6328$ & $1.5802$ & $11$ & $1$ & $185/121$ & $1.5289$ & $1.2552$ & $1.2181$ \\
+$5$  & $1$ & $6/5$     & $1.2000$ & $0.8100$ & $1.4815$ & $12$ & $6$ & $19/12$   & $1.5833$ & $1.2891$ & $1.2283$ \\
+$6$  & $6$ & $4/3$     & $1.3333$ & $0.9375$ & $1.4222$ & $13$ & $1$ & $266/169$ & $1.5740$ & $1.3180$ & $1.1942$ \\
+$7$  & $1$ & $67/49$   & $1.3673$ & $1.0332$ & $1.3235$ & $14$ & $2$ & $79/49$   & $1.6122$ & $1.3431$ & $1.2004$ \\
+$8$  & $2$ & $23/16$   & $1.4375$ & $1.1074$ & $1.2981$ & $15$ & $3$ & $121/75$  & $1.6133$ & $1.3650$ & $1.1819$ \\
+$9$  & $3$ & $40/27$   & $1.4815$ & $1.1667$ & $1.2698$ & $\infty$ & --- & $11/6$ & $1.8333$ & $1.6875$ & $1.0864$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Euler Generating Function and Asymptotic \texorpdfstring{$\frac{1}{2e}$}{1/(2e)} Unitary Optimality of the QFT}\label{sec:euler}
+
+The Smith Normal Form theorem immediately isolates the large-$m$ limit of $\|\Lambda^k(F_m/\sqrt{m})\|_4^4$ for \emph{every} exterior order $k \ge 1$. Surprisingly, this limit admits a closed-form Euler generating function that asymptotically matches the universal unitary design floor $C_k^{\C}/k!$.
+
+\begin{theorem}[All-$k$ Euler Generating Function for $L_k^{\mathrm{QFT}}$]\label{thm:euler-lqft}
+For every integer $k \ge 1$, the large-dimension limit $L_k^{\mathrm{QFT}} \coloneqq \lim_{m\to\infty}\|\Lambda^k(F_m/\sqrt{m})\|_4^4$ exists and equals
+\begin{equation}\label{eq:euler-lqft}
+L_k^{\mathrm{QFT}} \;=\; \frac{1}{k!} \sum_{\tau \in S_k} 2^{c_{\ge 2}(\tau)} \;=\; [x^k]\,\frac{e^{-x}}{(1-x)^2} \;=\; \sum_{j=0}^k \frac{(-1)^j}{j!}\,(k - j + 1),
+\end{equation}
+where $c_{\ge 2}(\tau)$ denotes the number of cycles of length $\ge 2$ in the disjoint cycle decomposition of $\tau \in S_k$. Consequently, $L_k^{\mathrm{QFT}}$ satisfies the second-difference recurrence $L_k^{\mathrm{QFT}} - 2L_{k-1}^{\mathrm{QFT}} + L_{k-2}^{\mathrm{QFT}} = (-1)^k/k!$ ($k \ge 2$, $L_0^{\mathrm{QFT}}=1$, $L_1^{\mathrm{QFT}}=1$) and the super-exponentially accurate asymptotic expansion
+\begin{equation}\label{eq:euler-asymp}
+L_k^{\mathrm{QFT}} \;=\; \frac{k + 2}{e} \;+\; \frac{(-1)^{k+1}}{(k+1)!}\!\left(1 + O\!\left(\frac{1}{k}\right)\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In Theorem~\ref{thm:snf-qft}, each quadruple $(\sigma_1,\sigma_2,\sigma_3,\sigma_4) \in S_k^4$ contributes $O(m^{\operatorname{nullity}(W) - k}) = O(m^{-\operatorname{rank}(W)})$ as $m \to \infty$. Hence only the $W = 0$ quadruples ($P_{\sigma_1} + P_{\sigma_2} = P_{\sigma_3} + P_{\sigma_4}$) survive in the limit:
+\[
+L_k^{\mathrm{QFT}} \;=\; \frac{1}{(k!)^2} \sum_{\substack{\sigma_1,\sigma_2,\sigma_3,\sigma_4 \in S_k \\ P_{\sigma_1}+P_{\sigma_2} = P_{\sigma_3}+P_{\sigma_4}}} \operatorname{sgn}(\sigma_1\sigma_2\sigma_3\sigma_4).
+\]
+Fix any pair $(\sigma_1,\sigma_2) \in S_k^2$, and set $\tau \coloneqq \sigma_1^{-1}\sigma_2 \in S_k$. View $P_{\sigma_1} + P_{\sigma_2}$ as the biadjacency matrix of a $2$-regular bipartite multigraph $G(\sigma_1,\sigma_2)$ on $K_{k,k}$. Its connected components correspond bijectively to the disjoint cycles of $\tau$: a fixed point of $\tau$ (cycle of length $1$) gives a doubled edge in $G$, while a cycle of length $\ell \ge 2$ gives a simple even cycle of length $2\ell$ whose edges alternate between $\sigma_1$ and $\sigma_2$. Any pair $(\sigma_3,\sigma_4)$ with $P_{\sigma_3}+P_{\sigma_4} = P_{\sigma_1}+P_{\sigma_2}$ is uniquely determined by independently choosing, on each cycle of length $\ell \ge 2$ of $\tau$, whether $(\sigma_3,\sigma_4)$ agrees with $(\sigma_1,\sigma_2)$ or swaps them. Thus there are exactly $2^{c_{\ge 2}(\tau)}$ such pairs $(\sigma_3,\sigma_4)$. Crucially, swapping $\sigma_1$ and $\sigma_2$ on a cycle of $\tau$ replaces that cycle in $\sigma_3^{-1}\sigma_4$ by its inverse, preserving the cycle length $\ell$ and hence its sign! Therefore $\operatorname{sgn}(\sigma_3\sigma_4) = \operatorname{sgn}(\sigma_3^{-1}\sigma_4) = \operatorname{sgn}(\tau) = \operatorname{sgn}(\sigma_1\sigma_2)$, so $\operatorname{sgn}(\sigma_1\sigma_2\sigma_3\sigma_4) = +1$ for \emph{every} $W=0$ quadruple. Summing over all $k!$ choices of $\sigma_1$ cancels one factor of $k!$ and yields the first equality in~\eqref{eq:euler-lqft}.
+
+By the exponential formula for permutations~\cite{Stanley1999}, weighting $1$-cycles by $1$ and $\ell$-cycles ($\ell \ge 2$) by $2$ yields the exponential generating function
+\[
+\sum_{k=0}^\infty L_k^{\mathrm{QFT}} x^k \;=\; \exp\!\left(x + 2\sum_{\ell=2}^\infty \frac{x^\ell}{\ell}\right) \;=\; \exp\!\bigl(-x - 2\ln(1-x)\bigr) \;=\; \frac{e^{-x}}{(1-x)^2}.
+\]
+Expanding $(1-x)^{-2} = \sum_{n=0}^\infty (n+1)x^n$ and $e^{-x} = \sum_{j=0}^\infty \frac{(-1)^j}{j!} x^j$ gives $L_k^{\mathrm{QFT}} = \sum_{j=0}^k \frac{(-1)^j}{j!}(k-j+1)$, and multiplying $(1-x)^2 \sum L_k^{\mathrm{QFT}} x^k = e^{-x}$ yields the second-difference recurrence immediately. Finally, splitting
+\[
+\sum_{j=0}^k \frac{(-1)^j}{j!}(k - j + 1) \;=\; (k+1)\sum_{j=0}^k \frac{(-1)^j}{j!} + \sum_{j=1}^k \frac{(-1)^{j-1}}{(j-1)!} \;=\; (k+2)\sum_{j=0}^k \frac{(-1)^j}{j!} - \frac{(-1)^k}{k!}
+\]
+and using $\sum_{j=0}^k \frac{(-1)^j}{j!} = e^{-1} - \sum_{j=k+1}^\infty \frac{(-1)^j}{j!}$ yields~\eqref{eq:euler-asymp}.
+\end{proof}
+
+\begin{corollary}[Asymptotic $\frac{1}{2e}$ Unitary Optimality of the QFT]\label{cor:qft-opt}
+Let $C_k^{\C}/k! = \frac{k+1}{(1+1/k)^k}$ denote the universal complex projective $2$-design exterior ceiling on $\Lambda^k(\U(m))$~\cite{Eriksson2026Complex}. Then as $k \to \infty$,
+\begin{equation}\label{eq:qft-1over2e}
+L_k^{\mathrm{QFT}} - \frac{C_k^{\C}}{k!} \;=\; \frac{1}{2e} - \frac{7}{24 e k} + O(k^{-2}) \;\to\; \frac{1}{2e} \;\approx\; 0.183940,
+\quad
+\frac{L_k^{\mathrm{QFT}}}{C_k^{\C}/k!} \;=\; 1 + \frac{1}{2k} + O(k^{-2}) \;\to\; 1.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $-k\ln(1 + 1/k) = -1 + \frac{1}{2k} - \frac{1}{3k^2} + O(k^{-3})$, exponentiating gives $(1 + 1/k)^{-k} = e^{-1}(1 + \frac{1}{2k} - \frac{5}{24k^2} + O(k^{-3}))$, whence
+\[
+\frac{C_k^{\C}}{k!} \;=\; \frac{k+1}{e}\!\left(1 + \frac{1}{2k} - \frac{5}{24k^2} + O(k^{-3})\right) \;=\; \frac{k}{e} + \frac{3}{2e} + \frac{7}{24 e k} + O(k^{-2}).
+\]
+Subtracting from~\eqref{eq:euler-asymp} gives $L_k^{\mathrm{QFT}} - C_k^{\C}/k! = \frac{1}{2e} - \frac{7}{24 e k} + O(k^{-2}) \to \frac{1}{2e}$, and dividing by $C_k^{\C}/k! = \frac{k}{e}(1 + O(k^{-1}))$ gives $1 + \frac{1}{2k} + O(k^{-2}) \to 1$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_qft_lambda3_and_euler_optimality.png}
+\caption{\textbf{(a)} Exact SNF arithmetic law for $\|\Lambda^3(F_m/\sqrt{m})\|_4^4$ ($m=3,\dots,18$, Corollary~\ref{cor:qft-lambda3}) colored by $\gcd(m,6)$, displaying the first parity drop at $m = 12 \to 13$, the unique prime-$3$ resurgence at $m = 14 \to 15$ ($+\frac{4}{3675}$), and permanent parity drops for every even $m = 2t \ge 16$. \textbf{(b)} All-$k$ Euler asymptote $L_k^{\mathrm{QFT}} = [x^k]\frac{e^{-x}}{(1-x)^2}$ vs.\ the universal unitary design floor $C_k^{\C}/k!$ (Theorem~\ref{thm:euler-lqft} and Corollary~\ref{cor:qft-opt}), illustrating the universal constant additive gap $\frac{1}{2e}$ and ratio converging to $1$.}
+\label{fig:qft-euler}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exact all-$k$ QFT limits $L_k^{\mathrm{QFT}}$ vs.\ universal unitary design floors $C_k^{\C}/k!$ ($k = 1,\dots,6$, Theorem~\ref{thm:euler-lqft} and Corollary~\ref{cor:qft-opt}).}
+\label{tab:euler-qft}
+\begin{tabular}{ccccccc}
+\toprule
+$k$ & $L_k^{\mathrm{QFT}}$ (exact) & $L_k^{\mathrm{QFT}}$ & $C_k^{\C}/k!$ & Additive gap & Exact ratio & Ratio decimal \\
+\midrule
+$1$ & $1$        & $1.0000$ & $1.0000$ & $0.0000$ & $1$           & $1.0000$ \\
+$2$ & $3/2$      & $1.5000$ & $1.3333$ & $0.1667$ & $9/8$         & $1.1250$ \\
+$3$ & $11/6$     & $1.8333$ & $1.6875$ & $0.1458$ & $88/81$       & $1.0864$ \\
+$4$ & $53/24$    & $2.2083$ & $2.0480$ & $0.1603$ & $6625/6144$   & $1.0783$ \\
+$5$ & $103/40$   & $2.5750$ & $2.4113$ & $0.1637$ & $16686/15625$ & $1.0679$ \\
+$6$ & $2119/720$ & $2.9431$ & $2.7760$ & $0.1671$ & ---           & $1.0602$ \\
+$\infty$ & $\sim (k+2)/e$ & $\infty$ & $\sim (k+3/2)/e$ & $\to \frac{1}{2e} \approx 0.183940$ & --- & $\to 1.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Universal Dyson \texorpdfstring{$\beta$}{beta}-Trichotomy and Quaternionic Grassmannians \texorpdfstring{$\mathrm{Gr}(k,\mathbb{H}^m)$}{Gr(k,Hm)}}\label{sec:dyson}
+
+We now unify all three real associative division algebras $\F_\beta \in \{\R, \C, \Quat\}$ ($\beta = \dim_{\R}\F_\beta \in \{1, 2, 4\}$) and establish the quaternionic theory on $\Gr(k,\Quat^m)$ and the compact symplectic group $\Sp(m)$.
+
+For any quaternionic matrix $X \in \Quat^{k\times k}$, write $X = A + B j$ with $A, B \in \C^{k\times k}$ and denote its standard complex symplectic embedding by
+\[
+\chi(X) \;\coloneqq\; \begin{pmatrix} A & B \\ -\overline{B} & \overline{A} \end{pmatrix} \;\in\; \C^{2k\times 2k}.
+\]
+Then $\chi(XY) = \chi(X)\chi(Y)$, $\chi(X^\dagger) = \chi(X)^\dagger$, and $\det_{\C}(\chi(X))$ is always a real nonnegative number defining the \emph{Dieudonn\'e / Moore determinant} modulus $|\det_{\Quat}(X)| \coloneqq \sqrt{\det_{\C}(\chi(X))}$~\cite{Aslaksen1996,Mehta2004}. For $U \in \Quat^{m\times k}$ satisfying $U^\dagger U = I_k$ (a quaternionic $k$-plane in $\Gr(k,\Quat^m)$, equivalently $\chi(U)^\dagger\chi(U) = I_{2k}$), Cauchy--Binet applied to the quaternionic Gram matrix gives $\sum_{|I|=k} |\det_{\Quat}(U_I)|^2 = 1$, and the quaternionic fourth-moment IPR and exterior norm are
+\begin{gather*}
+\|u_1 \wedge_{\Quat} \dots \wedge_{\Quat} u_k\|_4^4 \;\coloneqq\; \sum_{|I|=k} |\det\nolimits_{\Quat}(U_I)|^4 \;=\; \sum_{|I|=k} \bigl(\det\nolimits_{\C}(\chi(U_I))\bigr)^2,\\
+\|\Lambda^k_{\Quat}(Q)\|_4^4 \;\coloneqq\; \sum_{|I|=|J|=k} |\det\nolimits_{\Quat}(Q_{I,J})|^4
+\end{gather*}
+for $Q \in \Sp(m)$ ($Q^\dagger Q = I_m$ over $\Quat$). A matrix $Q = H/\sqrt{m} \in \Sp(m)$ with $|Q_{ab}|_{\Quat} = m^{-1/2}$ is called a \emph{unitary quaternionic Hadamard matrix} (achieving $\|Q\|_4^4 = 1$).
+
+\begin{theorem}[Quaternionic $\SL(k,\Quat)$ Whitening and Universal Dyson $\beta$-Trichotomy]\label{thm:dyson-beta}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=3pt]
+\item \textbf{(Quaternionic $\SL(k,\Quat)$ John--Barthe Whitening)} For every $k \ge 1$, $m \ge k$, and $U \in \Gr(k,\Quat^m)$,
+\begin{equation}\label{eq:quat-jb}
+\|u_1 \wedge_{\Quat} \dots \wedge_{\Quat} u_k\|_4^4 \;\ge\; \frac{k^{2k}}{k!\,m^k} \inf_{\mu \in \mathcal{P}_{\mathrm{iso}}(\Quat P^{k-1})} \E_{\mu^{\otimes k}}\!\bigl[|\det\nolimits_{\Quat}(x_1,\dots,x_k)|^4\bigr],
+\end{equation}
+where the infimum is at least $(k!/k^k)^2 > 0$ and equality holds iff $U$ is equinorm ($\|r_i\|_{\Quat}^2 = k/m$) and its uniform row measure minimizes $\E_{\mu^{\otimes k}}[|\det_{\Quat}(x_1,\dots,x_k)|^4]$ over isotropic probability measures $\mu$ on $\Quat P^{k-1}$ ($\E_\mu[xx^\dagger] = \frac{1}{k}I_k$).
+\item \textbf{(All-$\beta$ Dyson Moments, Monotonicity, and Trichotomy)} For $\beta \in \{1,2,4\}$ (and analytically for any $\beta > 0$), under Haar draws $x_1,\dots,x_k \sim \sigma_{\F_\beta}$ on $S(\F_\beta^k) \cong S^{\beta k - 1}$, the fourth-moment determinant constant $E_k^{(\beta)}$ and design ceiling $C_k^{(\beta)}/k! = \frac{k^{2k}}{(k!)^2}E_k^{(\beta)}$ satisfy
+\begin{align}
+E_k^{(\beta)} &\;=\; \prod_{j=1}^k \frac{j(j + 2/\beta)}{k(k + 2/\beta)}, \qquad
+\frac{C_{k+1}^{(\beta)}/(k+1)!}{C_k^{(\beta)}/k!} \;=\; \left(1 + \frac{2/\beta}{k(k + 1 + 2/\beta)}\right)^{\!k} \;>\; 1, \label{eq:dyson-mono}\\
+\frac{C_k^{(\beta)}}{k!} &\;=\; \frac{\Gamma(k + 1 + 2/\beta)}{\Gamma(1 + 2/\beta)\,k!\,(1 + \frac{2}{\beta k})^k} \;\sim\; \frac{k^{2/\beta}}{\Gamma(1 + 2/\beta)\,e^{2/\beta}} \;=\;
+\begin{cases}
+\dfrac{k^2}{2e^2} & (\beta = 1,\ \R),\\[6pt]
+\dfrac{k}{e} & (\beta = 2,\ \C),\\[6pt]
+\dfrac{2}{\sqrt{\pi e}}\,\sqrt{k} & (\beta = 4,\ \Quat).
+\end{cases} \label{eq:dyson-trichotomy}
+\end{align}
+\item \textbf{(Universal All-$\beta$ Quadratic Stability in Fourth-Moment Space)} For every $k \ge 2$ and $\beta \in \{1,2,4\}$, any isotropic measure $\mu \in \mathcal{P}_{\mathrm{iso}}(\F_\beta P^{k-1})$ with centered fourth-moment operator $H_{2,2}^{(\beta)} = M_4^{(\beta)}(\mu) - M_{\mathrm{iso}}^{(\beta)}$ satisfies
+\begin{align}\label{eq:dyson-stability}
+\E_{\mu^{\otimes k}}\!\bigl[|\det(x_1,\dots,x_k)|^4\bigr]
+&\;=\; E_k^{(\beta)} \;+\; c_2^{(\beta)}(k)\,\|H_{2,2}^{(\beta)}\|_F^2 \;+\; O\!\bigl(\|H_{2,2}^{(\beta)}\|_F^3\bigr), \nonumber\\
+\frac{c_2^{(\beta)}(k)}{E_k^{(\beta)}}
+&\;=\; \frac{\beta k + 2}{2k^2(\beta(k-1) + 2)} \;>\; 0,
+\end{align}
+so $M_{\mathrm{iso}}^{(\beta)}$ is a strict local minimizer in fourth-moment operator space (for every small nonzero perturbation $H_{2,2}^{(\beta)} \neq 0$) across all dimensions $k \ge 2$ and all three division algebras.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of~(1).} Minimize $F(A) = \sum_{i=1}^m (r_i^\dagger A r_i)^2$ over the closed manifold $\mathcal{M}_k^{\Quat} = \{A \in \Herm^+(k,\Quat) : \det_{\Quat}(A) = 1\}$ (equivalently positive definite $2k\times 2k$ complex symplectic Hermitian matrices $\chi(A)$ with $\det_{\C}(\chi(A))=1$). Every quaternionic Hermitian matrix admits a symplectic unitary diagonalization $A = Q \diag(\lambda_1,\dots,\lambda_k) Q^\dagger$ with real $\lambda_j > 0$ and $\prod_{j=1}^k \lambda_j = 1$~\cite{Mehta2004}. Coercivity $F(A) \ge \lambda_{\max}(A)^2/m^2 \to \infty$ gives compactness of sublevel sets and a minimizer $A_\star \in \mathcal{M}_k^{\Quat}$. First-order stationarity along $A(t) = A_\star^{1/2} e^{tH} A_\star^{1/2}$ for traceless $H \in \Herm_0(k,\Quat)$ yields $\sum_{i=1}^m \|z_i\|_{\Quat}^2 z_i z_i^\dagger = \frac{F(A_\star)}{k}I_k$ ($z_i = A_\star^{1/2} r_i$). Using multiplicative $\SL(k,\Quat)$ invariance $|\det_{\Quat}(A_\star^{1/2} X)| = |\det_{\Quat}(A_\star^{1/2})|\cdot|\det_{\Quat}(X)| = |\det_{\Quat}(X)|$, AM--GM $\sum \|z_i\|_{\Quat}^2 = \Tr(A_\star) \ge k(\det_{\Quat} A_\star)^{1/k} = k$, and Cauchy--Schwarz $F(A_\star) \ge k^2/m$ yields~\eqref{eq:quat-jb} identically as in~\cite{Barthe1998,Eriksson2026Complex}.
+
+\emph{Proof of~(2).} By Gram--Schmidt orthogonalization over $\F_\beta$, $|\det(x_1,\dots,x_k)|^2 = \prod_{r=1}^k D_r$ with $D_1 = 1$ deterministically and independent $D_r \sim \mathrm{Beta}(\frac{\beta}{2}(k-r+1), \frac{\beta}{2}(r-1))$ for $2 \le r \le k$. Since $\E[\mathrm{Beta}(u,v)^2] = \frac{u(u+1)}{(u+v)(u+v+1)}$, setting $j = k-r+1$ gives $\E[D_r^2] = \frac{j(j+2/\beta)}{k(k+2/\beta)}$ and~\eqref{eq:dyson-mono}. Using the elementary identity $(k+1)(\beta k + 2) - k(\beta(k+1) + 2) = 2$,
+\begin{align*}
+\frac{C_{k+1}^{(\beta)}/(k+1)!}{C_k^{(\beta)}/k!}
+&\;=\; \frac{(k + 1 + 2/\beta)\bigl(\frac{k+1}{k+1+2/\beta}\bigr)^{k+1}}{(k+1)\bigl(\frac{k}{k+2/\beta}\bigr)^k} \\
+&\;=\; \left(\frac{(k+1)(\beta k + 2)}{k(\beta(k+1) + 2)}\right)^{\!k}
+ \;=\; \left(1 + \frac{2/\beta}{k(k+1+2/\beta)}\right)^{\!k} \;>\; 1.
+\end{align*}
+Stirling's formula $\Gamma(k+1+2/\beta)/k! \sim k^{2/\beta}$ and $(1 + \frac{2}{\beta k})^k \to e^{2/\beta}$ yield~\eqref{eq:dyson-trichotomy} (with $\Gamma(3/2) = \sqrt{\pi}/2$ at $\beta = 4$).
+
+\emph{Proof of~(3).} Under Haar draws from $S(\F_\beta^k)$, $t = |\braket{x_1}{x_2}|^2 \sim \mathrm{Beta}(a, a(k-1))$ where $a = \beta/2$. Direct calculation gives
+\[
+\E[(1-t)^2] \;=\; 1 - \frac{2}{k} + \frac{a+1}{k(ak+1)} \;=\; \frac{(k-1)(a(k-1)+1)}{k(ak+1)}.
+\]
+Expanding $\E_{\mu^{\otimes k}}[|\det(x_1,\dots,x_k)|^4]$ around $M_{\mathrm{iso}}^{(\beta)}$ as in~\cite{Eriksson2026Complex} kills the linear term by orthogonal, unitary, or symplectic invariance and yields the exact two-point quadratic coefficient
+\[
+\frac{c_2^{(\beta)}(k)}{E_k^{(\beta)}} \;=\; \binom{k}{2}\,\frac{1}{k^4\,\E[(1-t)^2]} \;=\; \frac{k(k-1)}{2k^4}\cdot\frac{k(ak+1)}{(k-1)(a(k-1)+1)} \;=\; \frac{\beta k + 2}{2k^2(\beta(k-1)+2)} \;>\; 0.\qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Quaternionic $k=2$ Extremality, Universal Naimark $m=\beta+3$ Obstruction, and Non-Quaternionic-Hadamard Separation on $\Lambda^2_{\Quat}(\Sp(7))$]\label{cor:quat-k2}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item For every $m \ge 2$ and every $U \in \Gr(2,\Quat^m)$, $\|u_1 \wedge_{\Quat} u_2\|_4^4 \ge \frac{12}{5m^2}$, with equality iff $U$ is equinorm and the Hopfed Bloch vectors $b_i \in S^4 \subset \R^5$ ($b_i = (|q_{i1}|^2-|q_{i2}|^2,\, 2q_{i1}\bar{q}_{i2}) \in \R \oplus \Quat \cong \R^5$) form a spherical $2$-design on $S^4$.
+\item Equality is attained at $m = 6$ by the regular $5$-simplex on $S^4$ ($\|u_1\wedge_{\Quat} u_2\|_4^4 = \frac{1}{15}$) and at $m = 10$ by the $5$-dimensional cross-polytope ($\frac{3}{125}$).
+\item \textbf{(Universal Division-Algebra Naimark Parity Law)} For every even $\beta \ge 2$ (in particular $\C P^1 \cong S^2$ at $\beta=2$ and $\Quat P^1 \cong S^4$ at $\beta=4$), spherical $2$-designs on $S^\beta \subset \R^{\beta+1}$ require $m \ge \beta+2$ and are unconditionally obstructed at $m = \beta + 3$ ($m=5$ on $\C P^1$; $m=7$ on $\Quat P^1$).
+\item \textbf{(Unconditional Non-Quaternionic-Hadamard Separation)} Every $Q \in \Sp(m)$ satisfies $\|\Lambda^2_{\Quat}(Q)\|_4^4 \ge \frac{6}{5}(1 - \frac{1}{m}) \to \frac{6}{5} > 1$. At $m = 7$, $\|\Lambda^2_{\Quat}(Q)\|_4^4 \ge \frac{36}{35} > 1$, strictly separating $\Lambda^2_{\Quat}(\Sp(7)) \subset \Sp(21)$ from every $21\times 21$ unitary quaternionic Hadamard matrix.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For unit vectors $x, y \in S(\Quat^2)$ with Bloch vectors $b, b' \in S^4$, $|\braket{x}{y}|_{\Quat}^2 = \frac{1 + b\cdot b'}{2}$ and $|\det_{\Quat}(x,y)|^2 = 1 - |\braket{x}{y}|_{\Quat}^2 = \frac{1 - b\cdot b'}{2}$. Squaring and taking expectation over $\mu \in \mathcal{P}_{\mathrm{iso}}(\Quat P^1)$ gives
+\[
+\E_{\mu^{\otimes 2}}\!\bigl[|\det\nolimits_{\Quat}(x,y)|^4\bigr] \;=\; \frac{1}{4}\bigl(1 - 2\|\E[b]\|^2 + \|\E[bb^T]\|_F^2\bigr) \;\ge\; \frac{1}{4}\!\left(1 + \frac{1}{5}\right) \;=\; \frac{3}{10} \;=\; E_2^{\Quat}
+\]
+(since $\E[b]=0$ follows from isotropy $\E[xx^\dagger] = \frac{1}{2}I_2$, and $\|\E[bb^T]\|_F^2 \ge (\Tr\,\E[bb^T])^2/5 = 1/5$ by Cauchy--Schwarz in $\R^5$), with equality iff $\E[b]=0$ and $\E[bb^T] = \frac{1}{5}I_5$, i.e., a spherical $2$-design on $S^4$. Substituting into Theorem~\ref{thm:dyson-beta}(1) gives $\|u_1\wedge_{\Quat} u_2\|_4^4 \ge \frac{2^4}{2!\,m^2}\cdot\frac{3}{10} = \frac{12}{5m^2}$. Part~(ii) follows by evaluating the $5$-simplex ($b_i\cdot b_j = -\frac{1}{5}$ for $i\neq j$, giving $\frac{30}{36}\cdot\frac{9}{25} = \frac{3}{10}$ and $\frac{12}{5\cdot 36} = \frac{1}{15}$) and cross-polytope ($\pm e_1,\dots,\pm e_5 \in S^4$, giving $\frac{10(1 + 8/4)}{100} = \frac{3}{10}$ and $\frac{12}{5\cdot 100} = \frac{3}{125}$).
+
+For~(iii), any spherical $2$-design $\{b_1,\dots,b_m\} \subset S^\beta \subset \R^{\beta+1}$ has $\sum b_i = 0$ and $\sum b_i b_i^T = \frac{m}{\beta+1}I_{\beta+1}$, so its Gram matrix $G$ satisfies $G\mathbf{1}=0$ and $G^2 = \frac{m}{\beta+1}G$ of rank $\beta+1$, forcing $m \ge \beta+2$. At $m = \beta+3$, the Naimark complement $P \coloneqq I_m - \frac{\beta+1}{m}G - \frac{1}{m}J_m$ is an orthogonal projector of rank $m - (\beta+1) - 1 = 1$, hence $P = vv^T$ with $v_i^2 = P_{ii} = 1 - \frac{\beta+1}{m} - \frac{1}{m} = \frac{1}{m}$ ($v_i = \varepsilon_i/\sqrt{m}$, $\varepsilon_i \in \{\pm 1\}$) and $P\mathbf{1} = 0 \implies \sum_{i=1}^{\beta+3} \varepsilon_i = 0$. When $\beta$ is even, $\beta+3$ is odd, making $\sum_{i=1}^{\beta+3}\varepsilon_i = 0$ impossible. Finally, summing~(i) over all $\binom{m}{2}$ column pairs of $Q \in \Sp(m)$ yields $\|\Lambda^2_{\Quat}(Q)\|_4^4 \ge \binom{m}{2}\frac{12}{5m^2} = \frac{6}{5}(1 - \frac{1}{m})$, giving $\frac{36}{35} > 1$ at $m=7$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Universal Dyson $\beta$-trichotomy ceilings $C_k^{(\beta)}/k!$ and quadratic stability $c_2^{(\beta)}(k)/E_k^{(\beta)}$ across $\R$ ($\beta=1$), $\C$ ($\beta=2$), and $\Quat$ ($\beta=4$) ($k=1,\dots,6$, Theorem~\ref{thm:dyson-beta}).}
+\label{tab:dyson-trichotomy}
+\begin{tabular}{ccccccc}
+\toprule
+$k$ & $C_k^{\R}/k!$ & $C_k^{\C}/k!$ & $C_k^{\Quat}/k!$ (exact) & $C_k^{\Quat}/k!$ & $c_2^{\Quat}(k)/E_k^{\Quat}$ & $\Lambda^2_{\Quat}/\Lambda^3_{\Quat}$ crossings \\
+\midrule
+$1$ & $1.0000$ & $1.0000$ & $1$              & $1.0000$ & ---      & --- \\
+$2$ & $1.5000$ & $1.3333$ & $6/5$            & $1.2000$ & $5/24$   & $\Sp(7)$: $36/35 = 1.0286$ \\
+$3$ & $2.1600$ & $1.6875$ & $135/98$         & $1.3776$ & $7/90$   & $\Sp(11)$: $6075/5929 = 1.0246$ \\
+$4$ & $2.9630$ & $2.0480$ & $1120/729$       & $1.5364$ & $9/224$  & --- \\
+$5$ & $3.9046$ & $2.4113$ & $196875/117128$  & $1.6809$ & $11/450$ & --- \\
+$6$ & $4.9834$ & $2.7760$ & $673596/371293$  & $1.8142$ & $13/792$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_dyson_beta_trichotomy_and_sp_ceilings.png}
+\caption{\textbf{(a)} Universal Dyson $\beta$-trichotomy $C_k^{(\beta)}/k! \sim \frac{k^{2/\beta}}{\Gamma(1+2/\beta)e^{2/\beta}}$ across $\beta=1$ ($\Theta(k^2)$), $\beta=2$ ($\Theta(k)$), and $\beta=4$ ($\Theta(\sqrt{k})$) for $k=1,\dots,10$ (Theorem~\ref{thm:dyson-beta}). \textbf{(b)} Quaternionic non-Hadamard ceilings on $\Lambda^2_{\Quat}(\Sp(m))$ (unconditional, crossing $1$ at $m=7$: $\frac{36}{35} > 1$) and $\Lambda^3_{\Quat}(\Sp(m))$ (design ceiling, crossing $1$ at $m=11$: $\frac{6075}{5929} > 1$).}
+\label{fig:dyson-sp}
+\end{figure}
+
+\section{Non-PPT Spectral Stability on \texorpdfstring{$\mathrm{Herm}^+(\mathrm{Sym}^2(\mathbb{C}^3))$}{Herm+(Sym2(C3))}}\label{sec:nonppt}
+
+In~\cite{Eriksson2026Complex}, the cubic determinant functional $\Phi_{\C}(M) = 81 - 9\Tr(M^2) + 2\Tr(M^3) + 2\Tr((M^{T_2})^3)$ on $\mathcal{A} \coloneqq \{M \in \Herm(\Sym^2(\C^3)) : \Tr_2(M) = 3I_3\}$ was proved to satisfy $\Phi_{\C}(M) \ge \frac{243}{4}$ for every PPT operator ($M \succeq 0$, $M^{T_2} \succeq 0$), leaving open whether entangled non-PPT states $M \succeq 0$ can strictly violate $\frac{243}{4}$ (Open Problem~7.2 of~\cite{Eriksson2026Complex}). We now prove that $\Phi_{\C}(M) \ge \frac{243}{4}$ persists strictly outside the PPT cone without any computer assistance.
+
+\begin{theorem}[Global Partial-Transpose Floor and Non-PPT Stability Beyond the PPT Cone]\label{thm:nonppt}
+Let $M \in \Herm^+(\Sym^2(\C^3))$ satisfy $\Tr_2(M) = 3I_3$, write $H \coloneqq M - M_{\mathrm{iso}}$ ($M_{\mathrm{iso}} = \frac{3}{2}P_{\Sym^2(\C^3)}$) and $r \coloneqq \|H\|_F = \sqrt{\Tr(M^2) - \frac{27}{2}}$. Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=3pt]
+\item \textbf{(Centered Cubic Identity)} $\Phi_{\C}(M) = \frac{243}{4} + \frac{9}{2}r^2 + 2\Tr(H^3) + 2\Tr((H^{T_2})^3)$ identically.
+\item \textbf{(Sharp Global Partial-Transpose Floor)} Every $M \in \Herm^+(\Sym^2(\C^3))$ with $\Tr_2(M) = 3I_3$ satisfies $M^{T_2} \succeq -3I_9$, with equality at the maximally entangled Bell state $M_{\mathrm{Bell}} = 9\ketbra{\Omega}{\Omega}$ ($\Phi_{\C}(M_{\mathrm{Bell}}) = 972$).
+\item \textbf{(Unconditional Non-PPT Extension to $M^{T_2} \succeq -\frac{1}{8}I_9$)} For every (possibly entangled) $M \in \Herm^+(\Sym^2(\C^3))$ with $\Tr_2(M) = 3I_3$ satisfying $M^{T_2} \succeq -\frac{1}{8}I_9$,
+\begin{equation}\label{eq:nonppt-bound}
+\Phi_{\C}(M) \;\ge\; \frac{243}{4},
+\end{equation}
+with equality iff $M = M_{\mathrm{iso}}$. Moreover, with \emph{no} constraint on $M^{T_2}$ whatsoever,~\eqref{eq:nonppt-bound} holds unconditionally whenever $r \le r_- \coloneqq \frac{27 - \sqrt{351}}{2\sqrt{14}} \approx 1.1045$ or $r \ge r_+ \coloneqq \frac{27 + \sqrt{351}}{2\sqrt{14}} \approx 6.1116$.
+\item \textbf{(Exact Non-PPT Witness \& Rank-$5$ Boundary Evaluations)} Along the non-PPT segment $M(t) = (1-t)M_{\mathrm{iso}} + t M_{\mathrm{off}}$ ($M_{\mathrm{off}} = 3\sum_{i<j}\ketbra{\psi_{ij}^+}{\psi_{ij}^+}$, non-PPT for $t \in (\frac{1}{3}, 1]$ with $\lambda_{\min}(M_{\mathrm{off}}^{T_2}) = -\frac{3}{2}$), $\Phi_{\C}(M(t)) = \frac{243}{4}(1 + t^2 - \frac{2}{3}t^3) \ge \frac{243}{4}$ for all $t \in [0,1]$, while the rank-$5$ Bell-orthogonal boundary state $M_{\Omega^\perp} = \frac{9}{5}(P_{\Sym^2} - \ketbra{\Omega}{\Omega})$ attains $\Phi_{\C}(M_{\Omega^\perp}) = \frac{1701}{25} = 68.04$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of~(1).} Since $M_{\mathrm{iso}} = \frac{3}{2}P_{\Sym^2}$, $\Tr(H)=0$, and $M_{\mathrm{iso}} H = \frac{3}{2}H$, we have $\Tr(M^2) = \frac{27}{2} + r^2$ and $\Tr(M^3) = \frac{81}{4} + \frac{9}{2}r^2 + \Tr(H^3)$. By Theorem~3.1(2) of~\cite{Eriksson2026Complex}, $M^{T_2}\ket{\Omega} = 3\ket{\Omega}$ and $M_{\mathrm{iso}}^{T_2} = 3\ketbra{\Omega}{\Omega} + \frac{3}{4}(I_9 - \ketbra{\Omega}{\Omega})$, so $H^{T_2}\ket{\Omega}=0$, $\Tr(H^{T_2})=0$, $\Tr((H^{T_2})^2) = r^2$, and $\Tr((M^{T_2})^3) = 27 + \frac{27}{8} + \frac{9}{4}r^2 + \Tr((H^{T_2})^3)$. Substituting into $\Phi_{\C}(M) = 81 - 9\Tr(M^2) + 2\Tr(M^3) + 2\Tr((M^{T_2})^3)$ yields $\frac{243}{4} + (-9 + 9 + \frac{9}{2})r^2 + 2\Tr(H^3) + 2\Tr((H^{T_2})^3)$.
+
+\emph{Proof of~(2).} Let $\ket{\psi} \in \C^3 \otimes \C^3$ be any unit vector with Schmidt decomposition $\ket{\psi} = \sum_{a=1}^3 \sigma_a \ket{u_a v_a}$ ($\sigma_1 \ge \sigma_2 \ge \sigma_3 \ge 0$, $\sum_{a=1}^3 \sigma_a^2 = 1$). Then $(\ketbra{\psi}{\psi})^{T_2} = \sum_{a=1}^3 \sigma_a^2 \ketbra{u_a\bar{v}_a}{u_a\bar{v}_a} + \sum_{a<b}\sigma_a\sigma_b(\ketbra{u_a\bar{v}_b}{u_b\bar{v}_a} + \ketbra{u_b\bar{v}_a}{u_a\bar{v}_b})$. Since $M \succeq 0$, Cauchy--Schwarz and AM--GM give
+\[
+\bigl|\bra{u_a\bar{v}_b}M\ket{u_b\bar{v}_a}\bigr| \;\le\; \frac{1}{2}\!\bigl(\bra{u_a\bar{v}_b}M\ket{u_a\bar{v}_b} + \bra{u_b\bar{v}_a}M\ket{u_b\bar{v}_a}\bigr).
+\]
+Using $\sigma_a\sigma_b \le \frac{1}{2}(\sigma_a^2 + \sigma_b^2)$, $M \in \Herm(\Sym^2(\C^3)) \implies \Tr_1(M) = \Tr_2(M) = 3I_3$, and $\bra{u_a\bar{v}_a}M\ket{u_a\bar{v}_a} \ge 0$,
+\begin{align*}
+\bra{\psi}M^{T_2}\ket{\psi}
+&\ge \sum_{a=1}^3 \sigma_a^2 \bra{u_a\bar{v}_a}M\ket{u_a\bar{v}_a} - \frac{1}{2}\sum_{a \neq b} (\sigma_a^2 + \sigma_b^2)\,\bra{u_a\bar{v}_b}M\ket{u_a\bar{v}_b} \\
+&= -\frac{1}{2}\sum_{a=1}^3 \sigma_a^2\bra{u_a}\Tr_2(M)\ket{u_a} - \frac{1}{2}\sum_{b=1}^3 \sigma_b^2\bra{\bar{v}_b}\Tr_1(M)\ket{\bar{v}_b} + 2\sum_{a=1}^3 \sigma_a^2 \bra{u_a\bar{v}_a}M\ket{u_a\bar{v}_a} \\
+&\ge -3\sum_{a=1}^3 \sigma_a^2 \;=\; -3.
+\end{align*}
+Equality holds for $M_{\mathrm{Bell}} = 9\ketbra{\Omega}{\Omega}$, since $M_{\mathrm{Bell}}^{T_2} = 3F$ has eigenvalues $+3$ (mult.\ $6$) and $-3$ (mult.\ $3$), yielding $\Phi_{\C}(M_{\mathrm{Bell}}) = 81 - 9(81) + 2(729) + 2(81) = 972$.
+
+\emph{Proof of~(3).} Since $M \succeq 0$, Cauchy--Schwarz on its eigenvalues gives $\Tr(M^3) \ge \frac{S^2}{9} = \frac{81}{4} + 3r^2 + \frac{1}{9}r^4$, so $2\Tr(H^3) \ge -3r^2 + \frac{2}{9}r^4$. Substituting into~(1) yields
+\begin{equation}\label{eq:nonppt-core}
+\Phi_{\C}(M) - \frac{243}{4} \;\ge\; \frac{3}{2}r^2 + \frac{2}{9}r^4 + 2\Tr\!\bigl((H^{T_2})^3\bigr).
+\end{equation}
+Let $y_1,\dots,y_8 \in \R$ be the eigenvalues of $H^{T_2}$ on $\ket{\Omega}^\perp$ ($\sum_{j=1}^8 y_j = 0$, $\sum_{j=1}^8 y_j^2 = r^2$). We bound $2\sum_{j=1}^8 y_j^3$ in two complementary ways:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Unrestricted $\R^8$ spherical minimum:} Over $\{y \in \R^8 : \sum y_j = 0,\, \sum y_j^2 = r^2\}$, Lagrange multipliers show that $\sum_{j=1}^8 y_j^3$ attains its global minimum when $y_1 = -\sqrt{\frac{7}{8}}r$ and $y_2=\dots=y_8 = \frac{1}{\sqrt{56}}r$, giving $\sum_{j=1}^8 y_j^3 \ge -\frac{6}{\sqrt{56}}r^3 = -\frac{3}{\sqrt{14}}r^3$. Thus~\eqref{eq:nonppt-core} yields
+\[
+\Phi_{\C}(M) - \frac{243}{4} \;\ge\; r^2\!\left(\frac{3}{2} - \frac{6}{\sqrt{14}}r + \frac{2}{9}r^2\right),
+\]
+which is strictly positive whenever $r \in (0, r_-)$ or $r > r_+$, where $r_{\pm} = \frac{27 \pm \sqrt{351}}{2\sqrt{14}}$. In particular, at $r_0 \coloneqq \frac{3}{\sqrt{8}}$ ($r_0^2 = \frac{9}{8}$), comparing squares gives $(\frac{3}{2} + \frac{2}{9}r_0^2)^2 = (\frac{7}{4})^2 = \frac{343}{112} > \frac{324}{112} = (\frac{6}{\sqrt{14}}r_0)^2$, confirming $r_0 < r_-$ and $\Phi_{\C}(M) > \frac{243}{4}$ for all $0 < r \le r_0$ with no constraint on $M^{T_2}$.
+\item \emph{Shifted partial-transpose bound:} If $M^{T_2} \succeq -c I_9$ ($c \ge 0$), then $y_j = \lambda_j(N) - \frac{3}{4} \ge -(\frac{3}{4}+c)$, so $y_j^2(\frac{3}{4}+c+y_j) \ge 0$ for every $j$ and summing yields $2\sum_{j=1}^8 y_j^3 \ge -(\frac{3}{2} + 2c)r^2$. Substituting into~\eqref{eq:nonppt-core} yields
+\[
+\Phi_{\C}(M) - \frac{243}{4} \;\ge\; r^2\!\left(\frac{2}{9}r^2 - 2c\right),
+\]
+which is nonnegative whenever $r^2 \ge 9c$. Setting $c = \frac{1}{8}$ gives $9c = \frac{9}{8} = r_0^2$, so the two regimes overlap completely across all $r \ge 0$!
+\end{itemize}
+For~(4), direct diagonalization of $M(t)$ gives eigenvalues $\frac{3}{2}(1\pm t)$ (mult.\ $3$ each) and eigenvalues of $N(t)$ equal to $\frac{3}{4}(1+t)$ (mult.\ $6$) and $\frac{3}{4}(1-3t)$ (mult.\ $2$), producing $\Phi_{\C}(M(t)) = \frac{243}{4}(1 + t^2 - \frac{2}{3}t^3)$. Likewise, $M_{\Omega^\perp} = \frac{9}{5}(P_{\Sym^2} - \ketbra{\Omega}{\Omega})$ has $M_{\Omega^\perp}^{T_2} = 3\ketbra{\Omega}{\Omega} + \frac{3}{2}P_{\Lambda^2} + \frac{3}{10}(P_{\Sym^2} - \ketbra{\Omega}{\Omega})$ (eigenvalues $3^{\times 1}, (\frac{3}{2})^{\times 3}, (\frac{3}{10})^{\times 5}$), giving $\Phi_{\C}(M_{\Omega^\perp}) = \frac{1701}{25} = 68.04$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_non_ppt_stability_and_s4_designs.png}
+\caption{\textbf{(a)} Unconditional non-PPT spectral stability on $\Herm^+(\Sym^2(\C^3))$ (Theorem~\ref{thm:nonppt}): the unrestricted $\R^8$ spherical lower bound and shifted $M^{T_2} \succeq -\frac{1}{8}I_9$ bound overlap strictly at $r = \frac{3}{\sqrt{8}}$ via $\frac{343}{112} > \frac{324}{112}$, certifying $\Phi_{\C}(M) \ge \frac{243}{4}$ throughout. \textbf{(b)} Exact $\Gr(2,\Quat^m)$ phase transition (Corollary~\ref{cor:quat-k2}): Hodge duals ($m=2,3$), sub-simplex obstruction ($m<6$), regular $5$-simplex saturation ($m=6$, $\frac{1}{15}$), Naimark parity wall ($m=7$), and cross-polytope saturation ($m=10$, $\frac{3}{125}$).}
+\label{fig:nonppt-s4}
+\end{figure}
+
+\section{Formal Verification and Reproducibility Architecture}
+
+Every analytical theorem in Sections~\ref{sec:snf}--\ref{sec:nonppt} is proved completely inside this manuscript. In addition, the external companion MIT repository (linked in the header; not bundled inside this PDF) provides three independent machine-checkable verification layers:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Layer 1 (AST-Pure Exact Arithmetic Verifier):} The script \texttt{verify\_qft\_}\allowbreak\texttt{snf\_dyson\_}\allowbreak\texttt{quaternionic.py} executes 16 checks (\texttt{C01}--\texttt{C16}) strictly over \texttt{fractions.}\allowbreak\texttt{Fraction} and \texttt{int} (Check \texttt{C01} audits its own AST for zero floating-point literals, zero \texttt{float()}/\texttt{complex()} calls, and zero \texttt{ast.Div} operations). It exhaustively computes the $1{,}296$-quadruple SNF histogram of $S_3^4$, verifies Corollary~\ref{cor:qft-lambda3} across $m=3,\dots,60$ and permanent parity drops across $t=8,\dots,100$, checks $L_k^{\mathrm{QFT}}$ by permutation cycles ($k=1,\dots,6$) and recurrence ($k=2,\dots,12$), verifies all-$\beta$ moments and stability ($\beta \in \{1,2,4,6\}$), certifies $S^4$ saturation ($m=6,10$), Naimark parity obstructions ($m=5,7,9$), and the non-PPT rational closure $\frac{343}{112} > \frac{324}{112}$.
+\item \textbf{Layer 2 (Standalone Zero-Import Constructive Lean 4.36.0):} The module \texttt{lean/}\allowbreak\texttt{QftSnfDysonQuaternionic.lean} proves 36 finite algebraic, polynomial-ring, rational, and combinatorial theorems (\texttt{t01}--\texttt{t36}) with zero imports, \texttt{-DwarningAsError=true}, zero \texttt{sorryAx}, and zero \texttt{Classical.choice} (audited via \texttt{\#print axioms}). These certify the SNF prime-$2$/prime-$3$ reduction (\texttt{t02}), the $\Lambda^3$ parity-drop cubic positivity for all $t \ge 8$ (\texttt{t06}--\texttt{t07}), the universal all-$\beta$ monotonicity and two-point identities (\texttt{t17}--\texttt{t18}), the $7$-sign $S^4$ Naimark impossibility (\texttt{t26}), the $\Sp(7)$ and $\Sp(11)$ separations (\texttt{t24}--\texttt{t25}), and the non-PPT rational closure $\frac{343}{112} > \frac{324}{112}$ (\texttt{t30}--\texttt{t31}). (Analytic steps such as manifold compactness on $\mathcal{M}_k^{\Quat}$, continuous Beta integration, and Lagrange minimization over $S^7$ are proved directly in the manuscript text.)
+\item \textbf{Layer 3 (Adversarial \texttt{pytest} Suite):} The suite \texttt{tests/}\allowbreak\texttt{test\_adversarial.py} directly computes $\|\Lambda^3(F_m/\sqrt{m})\|_4^4$ ($m=3,\dots,14$) and $\|\Lambda^4(F_m/\sqrt{m})\|_4^4$ ($m=5,\dots,9$), tests explicit $2m\times 4$ complex symplectic embeddings of the $S^4$ $5$-simplex and cross-polytope, tests random Haar $\Sp(m)$ matrices against $\frac{6}{5}(1-1/m)$, audits non-PPT states in $\Herm^+(\Sym^2(\C^3))$, cross-checks all Table and Figure decimals, and verifies Lean source integrity.
+\end{enumerate}
+
+\section{Open Problems}
+
+\begin{problem}[Exact SNF Prime Spectrum of $\Lambda^k(F_m/\sqrt{m})$ for $k \ge 4$]\label{prob:snf-k4}
+Theorem~\ref{thm:snf-qft} expresses $\|\Lambda^k(F_m/\sqrt{m})\|_4^4$ via the Smith Normal Form of $W = P_{\sigma_1}+P_{\sigma_2}-P_{\sigma_3}-P_{\sigma_4}$ on $S_k^4$, yielding only primes $\{2\}$ at $k=2$ and $\{2,3\}$ at $k=3$. Which primes divide the invariant factors $d_j(W)$ for $k=4$ (where $24^4 = 331{,}776$ quadruples govern $\Lambda^4(F_m/\sqrt{m}) \to \frac{53}{24}$ and direct evaluation already reveals a parity drop at $m=8 \to 9$: $\frac{401}{256} > \frac{14}{9}$), and does every $k \ge 2$ exhibit persistent even-to-odd parity drops for all sufficiently large even $m$?
+\end{problem}
+
+\begin{problem}[Global Quaternionic $k=3$ Extremality on $\Quat P^2$]\label{prob:quat-k3}
+Theorem~\ref{thm:dyson-beta}(3) establishes strict local minimality of quaternionic projective $2$-designs in fourth-moment space for all $k \ge 2$, and Corollary~\ref{cor:quat-k2} proves global extremality at $k=2$. Does $\E_{\mu^{\otimes 3}}[|\det_{\Quat}(x_1,x_2,x_3)|^4] \ge E_3^{\Quat} = \frac{10}{147}$ hold globally over all $\mu \in \mathcal{P}_{\mathrm{iso}}(\Quat P^2)$? If so, what is the quaternionic analogue of the complex PPT Bell deflation, and does the $15$-point tight quaternionic $2$-design (or $\Sp(3)$ orbit) saturate $C_3^{\Quat}/m^3 = \frac{405}{49 m^3}$?
+\end{problem}
+
+\begin{problem}[Full-Cone Non-PPT Extremality on $\Herm^+(\Sym^2(\C^3))$]\label{prob:full-nonppt}
+Theorem~\ref{thm:nonppt} proves $\Phi_{\C}(M) \ge \frac{243}{4}$ throughout the entangled non-PPT regime $M^{T_2} \succeq -\frac{1}{8}I_9$ as well as outside the Frobenius annulus $r \in (1.1045, 6.1116)$, while exploratory $27$-dimensional PSD boundary optimization never descended below $\Phi_{\C}(M_{\Omega^\perp}) = \frac{1701}{25} = 68.04$. Does $\Phi_{\C}(M) \ge \frac{243}{4}$ hold unconditionally over the \emph{entire} PSD symmetric cone $\Herm^+(\Sym^2(\C^3))$ with $\Tr_2(M) = 3I_3$ (without any lower bound on $M^{T_2}$), and is $M_{\Omega^\perp}$ the exact global minimizer on the rank-deficient boundary $\det_{\Sym^2}(M) = 0$?
+\end{problem}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

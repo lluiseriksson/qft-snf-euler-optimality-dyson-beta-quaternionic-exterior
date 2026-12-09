@@ -1,0 +1,88 @@
+{
+  "script": "verify_qft_snf_dyson_quaternionic.py",
+  "script_sha256": "35e105199dfd54131cd048a556495d2683e620f66f9da411b61e287294b0ed86",
+  "passed": 16,
+  "total": 16,
+  "checks": [
+    {
+      "id": "C01",
+      "status": "PASS",
+      "message": "AST purity: 0 violations (0 float, 0 complex, 0 ast.Div)"
+    },
+    {
+      "id": "C02",
+      "status": "PASS",
+      "message": "Exact S_3^4 SNF histogram over 1,296 quadruples verified (signed sum=0, 7 SNF classes)"
+    },
+    {
+      "id": "C03",
+      "status": "PASS",
+      "message": "QFT Lambda^3 SNF == decoupled prime-2/prime-3 closed form for all m=3..60 (incl. m=13:266/169, 14:79/49, 15:121/75)"
+    },
+    {
+      "id": "C04",
+      "status": "PASS",
+      "message": "QFT Lambda^3 first drop 12->13 (-19/2028), unique prime-3 resurgence 14->15 (+4/3675), permanent drop m=2t>=16 (t=8..100); ratio=88/81"
+    },
+    {
+      "id": "C05",
+      "status": "PASS",
+      "message": "k=2 SNF histogram {(0, 0): 6, (1, 0): -8, (2, 0): 2} recovers C26 odd/even QFT parity law identically for m=2..30"
+    },
+    {
+      "id": "C06",
+      "status": "PASS",
+      "message": "All-k Euler law L_k^QFT = [x^k] e^{-x}/(1-x)^2 verified by S_k cycles (k=1..6) and recurrence (k=2..12)"
+    },
+    {
+      "id": "C07",
+      "status": "PASS",
+      "message": "Exact 1/(2e) in (0.183939, 0.183940); QFT/U(m) ratios k=2,3,4 = 9/8, 88/81, 6625/6144 -> 1"
+    },
+    {
+      "id": "C08",
+      "status": "PASS",
+      "message": "Universal Dyson beta-moments & 1-line monotonicity (1 + (2/beta)/(k(k+1+2/beta)))^k > 1 verified for beta=1,2,4,6"
+    },
+    {
+      "id": "C09",
+      "status": "PASS",
+      "message": "Universal Dyson stability c_2^(beta)(k)/E_k^(beta) = (beta*k+2)/(2 k^2 (beta*(k-1)+2)) verified beta=1,2,4,6"
+    },
+    {
+      "id": "C10",
+      "status": "PASS",
+      "message": "Exact S^4 = HP^1 saturation: 5-simplex (m=6 -> 1/15), cross-polytope (m=10 -> 3/125)"
+    },
+    {
+      "id": "C11",
+      "status": "PASS",
+      "message": "Universal Naimark m=beta+3 parity obstruction verified exhaustively for beta=2 (m=5), beta=4 (m=7), beta=6 (m=9)"
+    },
+    {
+      "id": "C12",
+      "status": "PASS",
+      "message": "Quaternionic non-Hadamard floors: Lambda^2(Sp(7))=36/35>1, Lambda^3(Sp(11))=6075/5929>1 (sharp thresholds)"
+    },
+    {
+      "id": "C13",
+      "status": "PASS",
+      "message": "Strict Dyson trichotomy ordering C_k^R/k! > C_k^C/k! > C_k^H/k! > 1 verified for all k=2..8"
+    },
+    {
+      "id": "C14",
+      "status": "PASS",
+      "message": "Exact Sym^2(C^3) states: M_Bell=972, M_off=81, M_{Omega^perp}=1701/25 (68.04)"
+    },
+    {
+      "id": "C15",
+      "status": "PASS",
+      "message": "Non-PPT segment M(t)=(1-t)M_iso + t M_off exact law (243/4)(1 + t^2 - 2t^3/3) >= 243/4 verified"
+    },
+    {
+      "id": "C16",
+      "status": "PASS",
+      "message": "Centered M_iso+H identity & non-PPT M^{T2} >= -(1/8)I_9 rational closure 343/112 > 324/112 (+19/112) verified"
+    }
+  ]
+}
