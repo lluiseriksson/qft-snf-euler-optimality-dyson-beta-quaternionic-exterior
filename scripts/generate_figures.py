@@ -158,11 +158,11 @@ def make_fig2() -> None:
     ax1.annotate(r"$k=2$: $6/5$", (2, c_h[1]), xytext=(2.2, 0.25), fontsize=7.6, color="#6C3483",
                  bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none", alpha=0.92),
                  arrowprops=dict(arrowstyle="->", lw=0.75, color="#6C3483"))
-    ax1.annotate(r"$k=10$: $2.29$", (10, c_h[-1]), xytext=(7.2, 1.35), fontsize=7.6, color="#6C3483",
+    ax1.annotate(rf"$k=10$: ${c_h[-1]:.2f}$", (10, c_h[-1]), xytext=(7.2, 1.35), fontsize=7.6, color="#6C3483",
                  arrowprops=dict(arrowstyle="->", lw=0.75, color="#6C3483"))
-    ax1.annotate(r"$k=10$: $4.24$", (10, c_c[-1]), xytext=(7.2, 5.15), fontsize=7.6, color="#0B5394",
+    ax1.annotate(rf"$k=10$: ${c_c[-1]:.2f}$", (10, c_c[-1]), xytext=(7.2, 5.15), fontsize=7.6, color="#0B5394",
                  arrowprops=dict(arrowstyle="->", lw=0.75, color="#0B5394"))
-    ax1.annotate(r"$k=10$: $10.66$", (10, c_r[-1]), xytext=(6.8, 10.15), fontsize=7.6, color="#C0392B",
+    ax1.annotate(rf"$k=10$: ${c_r[-1]:.2f}$", (10, c_r[-1]), xytext=(6.8, 10.15), fontsize=7.6, color="#C0392B",
                  arrowprops=dict(arrowstyle="->", lw=0.75, color="#C0392B"))
 
     ax1.set_xlim(0.7, 10.5)
