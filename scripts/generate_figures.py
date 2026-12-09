@@ -62,7 +62,7 @@ def make_fig1() -> None:
     ax1.axhline(27.0 / 16.0, color="#0B5394", ls=":", lw=1.2,
                 label=r"$2$-design asymptote $27/16 = 1.6875$")
     ax1.plot(m_fine, u_floor, "-.", color="#0B5394", lw=1.4,
-             label=r"Col.\ $2$-design bound $\frac{27}{16}(1-1/m)(1-2/m)$")
+             label=r"Col. $2$-design bound $\frac{27}{16}(1-1/m)(1-2/m)$")
     ax1.plot(ms, vals, "-", color="#2C3E50", lw=1.1, alpha=0.55, zorder=2)
 
     styles = [
