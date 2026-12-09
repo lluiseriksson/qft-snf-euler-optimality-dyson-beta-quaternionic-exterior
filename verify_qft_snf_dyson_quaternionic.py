@@ -234,11 +234,17 @@ def check_c06_euler_generating_function_all_k() -> tuple[bool, str]:
             if F(s, factorial(k)) != euler:
                 return False, f"Permutation cycle count mismatch at k={k}"
     # Verify recurrence L_k - 2 L_{k-1} + L_{k-2} = (-1)^k / k! for k = 2..12
+    # AND exact double cancellation at orders 1/k! and 1/(k+1)!:
+    # (k+2)/(k+1)! - (k+2)/(k+2)! - 1/k! == 0 identically, so L_k - (k+2)/e has leading term (-1)^k*(k+2)/(k+3)!
     Ls = [sum((F(((-1) ** j) * (k - j + 1), factorial(j)) for j in range(k + 1)), F(0)) for k in range(13)]
     for k in range(2, 13):
         if Ls[k] - 2 * Ls[k - 1] + Ls[k - 2] != F((-1) ** k, factorial(k)):
             return False, f"Second-difference recurrence failed at k={k}"
-    return True, "All-k Euler law L_k^QFT = [x^k] e^{-x}/(1-x)^2 verified by S_k cycles (k=1..6) and recurrence (k=2..12)"
+    for k in range(1, 13):
+        cancel = F(k + 2, factorial(k + 1)) - F(k + 2, factorial(k + 2)) - F(1, factorial(k))
+        if cancel != 0:
+            return False, f"Double cancellation failed at k={k}"
+    return True, "All-k Euler law L_k^QFT = [x^k] e^{-x}/(1-x)^2 + exact 1/(k+1)! double cancellation verified (k=1..12)"
 
 
 def check_c07_asymptotic_one_over_2e_gap() -> tuple[bool, str]:

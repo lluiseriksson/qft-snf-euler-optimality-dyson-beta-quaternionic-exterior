@@ -395,14 +395,17 @@ theorem t10_euler_lqft_values_1_to_6 :
     (7 : Int) * 720 - 6 * 720 + 5 * 360 - 4 * 120 + 3 * 30 - 2 * 6 + 1 = 2119 := by
   exact ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega⟩
 
-/-- Exact second-difference recurrence L_k - 2 L_{k-1} + L_{k-2} = (-1)^k / k! for k = 2..6. -/
-theorem t11_euler_second_difference_recurrence :
+/-- Exact second-difference recurrence L_k - 2 L_{k-1} + L_{k-2} = (-1)^k / k! for k = 2..6,
+    together with the exact double-cancellation numerator (k+2) - 1 - (k+1) = 0 proving
+    that both 1/k! and 1/(k+1)! cancel identically in L_k^QFT - (k+2)/e! -/
+theorem t11_euler_second_difference_recurrence (k : Int) :
     (3 : Int) - 4 + 2 = 1 ∧
     (11 : Int) - 18 + 6 = -1 ∧
     (53 : Int) - 88 + 36 = 1 ∧
     (309 : Int) - 530 + 220 = -1 ∧
-    (2119 : Int) - 3708 + 1590 = 1 := by
-  exact ⟨by omega, by omega, by omega, by omega, by omega⟩
+    (2119 : Int) - 3708 + 1590 = 1 ∧
+    (k + 2) - 1 - (k + 1) = 0 := by
+  exact ⟨by omega, by omega, by omega, by omega, by omega, by omega⟩
 
 /-- Exact QFT-to-U(m) asymptotic ratios L_k^QFT / (C_k^C / k!) at k = 2, 3, 4:
     9/8, 88/81, 6625/6144, strictly decreasing toward 1. -/

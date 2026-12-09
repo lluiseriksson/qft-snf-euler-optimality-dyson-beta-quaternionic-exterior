@@ -70,8 +70,15 @@ def test_qft_lambda4_hodge_and_asymptote():
 
 
 def test_euler_generating_function_and_one_over_2e():
-    """Verify Theorem 3.1 and Corollary 3.2 convergence to 1/(2e)."""
+    """Verify Theorem 3.1 (incl. exact 1/(k+1)! cancellation) and Corollary 3.2 convergence to 1/(2e)."""
     gaps = []
+    for k in range(1, 15):
+        Lk = sum(Fraction((-1) ** j * (k - j + 1), math.factorial(j)) for j in range(k + 1))
+        rem = float(Lk) - (k + 2) / math.e
+        lead = ((-1) ** k) * (k + 2) / math.factorial(k + 3)
+        # Verify exact sign (-1)^k and super-exponential O(1/(k+2)!) remainder!
+        assert rem * lead > 0.0, f"Wrong sign at k={k}: rem={rem}, lead={lead}"
+        assert 0.65 < rem / lead < 1.0, f"Wrong magnitude at k={k}: rem={rem}, lead={lead}"
     for k in range(2, 25):
         Lk = sum(Fraction((-1) ** j * (k - j + 1), math.factorial(j)) for j in range(k + 1))
         Ck = Fraction((k ** k) * (k + 1), (k + 1) ** k)

@@ -174,37 +174,37 @@ def make_fig2() -> None:
     ax1.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=7.4)
     ax1.grid(True, ls=":", alpha=0.35)
 
-    # --- Panel (b): Quaternionic Non-Hadamard Ceilings on Lambda^2(Sp(m)) & Lambda^3(Sp(m)) ---
+    # --- Panel (b): Quaternionic Dieudonne Minor-Equimodularity Ceilings on Sp(m) ---
     ms2 = np.arange(3, 17)
     f2 = (6.0 / 5.0) * (1.0 - 1.0 / ms2)
     ms3 = np.arange(4, 17)
     f3 = (135.0 / 98.0) * (1.0 - 1.0 / ms3) * (1.0 - 2.0 / ms3)
 
     ax2.axhspan(1.0, 1.46, color="#F4ECF7", alpha=0.45,
-                label=r"Strictly non-quaternionic-Hadamard ($>1$)")
-    ax2.axhline(1.0, color="#2C3E50", ls="--", lw=1.3, label="Quaternionic Hadamard ceiling ($1.0$)")
+                label=r"Strictly non-equimodular minors ($>1$)")
+    ax2.axhline(1.0, color="#2C3E50", ls="--", lw=1.3, label="Flat Dieudonne minor floor ($1.0$)")
     ax2.plot(ms2, f2, "s-", color="#0B5394", lw=1.8, ms=5.0,
-             label=r"$\Lambda^2_{\mathbb{H}}(\mathrm{Sp}(m)) \geq \frac{6}{5}(1-1/m)$")
+             label=r"Unconditional $\mathcal{D}_2^{\mathbb{H}}(Q) \geq \frac{6}{5}(1-1/m)$")
     ax2.plot(ms3, f3, "o-", color="#8E44AD", lw=1.8, ms=5.0,
-             label=r"$\Lambda^3_{\mathbb{H}}(\mathrm{Sp}(m))$ design floor $\frac{135}{98}(1-\frac{1}{m})(1-\frac{2}{m})$")
+             label=r"$k=3$ $2$-design benchmark $\frac{135}{98}(1-\frac{1}{m})(1-\frac{2}{m})$")
 
     ax2.scatter([7], [36.0 / 35.0], s=85, color="#0B5394", edgecolors="#F1C40F", lw=1.6, zorder=6)
     ax2.scatter([11], [6075.0 / 5929.0], s=85, color="#8E44AD", edgecolors="#F1C40F", lw=1.6, zorder=6)
 
-    ax2.annotate(r"$m=7$: $36/35 \approx 1.029$" + "\n" + r"(separates $\mathrm{Sp}(21)$)",
-                 (7, 36.0 / 35.0), xytext=(3.3, 1.24), fontsize=7.5, color="#0B5394",
+    ax2.annotate(r"$m=7$: $36/35 \approx 1.029$" + "\n" + r"(uncond.: no flat $2\times 2$ minors)",
+                 (7, 36.0 / 35.0), xytext=(3.0, 1.24), fontsize=7.3, color="#0B5394",
                  arrowprops=dict(arrowstyle="->", lw=0.8, color="#0B5394"))
-    ax2.annotate(r"$m=11$: $6075/5929 \approx 1.025$" + "\n" + r"(separates $\mathrm{Sp}(165)$)",
-                 (11, 6075.0 / 5929.0), xytext=(9.3, 1.26), fontsize=7.5, color="#6C3483",
+    ax2.annotate(r"$m=11$: $6075/5929 \approx 1.025$" + "\n" + r"(cond. on Open Prob. 7.2)",
+                 (11, 6075.0 / 5929.0), xytext=(9.1, 1.26), fontsize=7.3, color="#6C3483",
                  arrowprops=dict(arrowstyle="->", lw=0.8, color="#6C3483"))
 
     ax2.set_xlim(2.6, 16.5)
     ax2.set_ylim(0.42, 1.44)
     ax2.set_xticks(np.arange(3, 17, 1))
     ax2.set_xlabel(r"Symplectic dimension $m$")
-    ax2.set_ylabel(r"Exterior $\ell_4^4$ floor on $\Lambda^k_{\mathbb{H}}(\mathrm{Sp}(m))$")
-    ax2.set_title(r"(b) Quaternionic Non-Hadamard Thresholds ($m=7$, $m=11$)")
-    ax2.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=7.2)
+    ax2.set_ylabel(r"Dieudonne minor sum $\mathcal{D}_k^{\mathbb{H}}(Q)$ on $\mathrm{Sp}(m)$")
+    ax2.set_title(r"(b) Quaternionic Flat-Minor Thresholds ($m=7$, $m=11$)")
+    ax2.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=7.0)
     ax2.grid(True, ls=":", alpha=0.35)
 
     fig.tight_layout(w_pad=2.2)

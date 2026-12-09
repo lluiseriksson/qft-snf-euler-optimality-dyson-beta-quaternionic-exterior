@@ -1,6 +1,6 @@
 {
   "script": "verify_qft_snf_dyson_quaternionic.py",
-  "script_sha256": "35e105199dfd54131cd048a556495d2683e620f66f9da411b61e287294b0ed86",
+  "script_sha256": "199da76b3d303350435c3b1ceacf12ec6505bdedb05e078d3ef172db7551378d",
   "passed": 16,
   "total": 16,
   "checks": [
@@ -32,7 +32,7 @@
     {
       "id": "C06",
       "status": "PASS",
-      "message": "All-k Euler law L_k^QFT = [x^k] e^{-x}/(1-x)^2 verified by S_k cycles (k=1..6) and recurrence (k=2..12)"
+      "message": "All-k Euler law L_k^QFT = [x^k] e^{-x}/(1-x)^2 + exact 1/(k+1)! double cancellation verified (k=1..12)"
     },
     {
       "id": "C07",
