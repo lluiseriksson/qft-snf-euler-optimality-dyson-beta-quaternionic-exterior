@@ -60,9 +60,9 @@ def make_fig1() -> None:
     ax1.axhline(11.0 / 6.0, color="#1E8449", ls="--", lw=1.3,
                 label=r"QFT asymptote $L_3^{\mathrm{QFT}} = 11/6 \approx 1.833$")
     ax1.axhline(27.0 / 16.0, color="#0B5394", ls=":", lw=1.2,
-                label=r"$\mathrm{U}(m)$ asymptote $27/16 = 1.6875$")
+                label=r"$2$-design asymptote $27/16 = 1.6875$")
     ax1.plot(m_fine, u_floor, "-.", color="#0B5394", lw=1.4,
-             label=r"$\mathrm{U}(m)$ floor $\frac{27}{16}(1-1/m)(1-2/m)$")
+             label=r"Col.\ $2$-design bound $\frac{27}{16}(1-1/m)(1-2/m)$")
     ax1.plot(ms, vals, "-", color="#2C3E50", lw=1.1, alpha=0.55, zorder=2)
 
     styles = [
@@ -268,7 +268,7 @@ def make_fig3() -> None:
     m_exact = np.array([2, 3, 6, 10], dtype=float)
     y_exact = np.array([4.0, 3.0, 2.4, 2.4], dtype=float)
     ax2.scatter(m_exact, y_exact, s=68, color="#0B5394", edgecolors="white", lw=0.8, zorder=5,
-                label="Proved exact minima")
+                label="Proved exact minima ($m = 2, 3, 6, 10$)")
 
     ax2.annotate("Hodge\n(4.0)", (2, 4.0), xytext=(2.25, 3.85), fontsize=7.6, color="#1B4F72")
     ax2.annotate("Hodge\n(3.0)", (3, 3.0), xytext=(3.3, 3.12), fontsize=7.6, color="#1B4F72")
